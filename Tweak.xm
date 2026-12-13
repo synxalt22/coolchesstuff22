@@ -1534,6 +1534,9 @@ static void clampGeloToActiveRange(void) {
         UIButton *prefBtn = [self smallBtn:@"⚡ Preferred Settings (Ban-Safe)" sel:@selector(preferredTap)];
         prefBtn.backgroundColor = [CH_ACCENT colorWithAlphaComponent:0.25];
         [_stack addArrangedSubview:prefBtn];
+        UIButton *bestBtn = [self smallBtn:@"🏆 Best Win-Rate (No Auto Play)" sel:@selector(bestPresetTap)];
+        bestBtn.backgroundColor = [UIColor colorWithRed:0.85 green:0.65 blue:0.13 alpha:0.28];
+        [_stack addArrangedSubview:bestBtn];
         UIStackView *copyRow = [[UIStackView alloc] initWithArrangedSubviews:@[
             [self smallBtn:@"📋 Copy FEN" sel:@selector(copyFenTap)],
             [self smallBtn:@"📜 Copy PGN" sel:@selector(pgnTap)]]];
@@ -1686,6 +1689,20 @@ static void clampGeloToActiveRange(void) {
     resetAccuracy();
     dbg(@"preset: preferred (ban-safe) applied");
     showQualityToast(@"⚡ Ban-Safe Preset", CH_ACCENT);
+    [self populate];
+}
+- (void)bestPresetTap {
+    gUseMaia      = NO;
+    gElo          = 2200;
+    gArrowCount   = 2;
+    gAutoPlay     = NO;
+    gEvalBar      = YES;
+    gLastFen      = nil;
+    gLastAutoPlayed = nil;
+    savePrefs();
+    resetAccuracy();
+    dbg(@"preset: best win-rate applied");
+    showQualityToast(@"🏆 Best Win-Rate Preset", CH_ACCENT);
     [self populate];
 }
 - (void)enableTap { gEnabled = !gEnabled; savePrefs(); if (!gEnabled) clearArrow(); [self populate]; }
