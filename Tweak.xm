@@ -2061,6 +2061,9 @@ static void tryAutoPlay(NSString *bestmove, NSString *altMove, NSString *fenSnap
     if (bestmove.length < 4) return;
     if (!fenSnap.length || [fenSnap isEqualToString:gLastAutoPlayed]) return;
 
+    // Keep screen awake while Auto Play is active
+    [UIApplication sharedApplication].idleTimerDisabled = (gAutoPlay && gEnabled);
+
     if (gMyColor < 0) { dbg(@"autoplay: color unknown, skip"); return; }
     int snapSide = fenSideToMove(fenSnap);
     if (snapSide < 0 || snapSide != gMyColor) { dbg(@"autoplay: not our turn, skip"); return; }
